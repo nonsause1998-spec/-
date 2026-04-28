@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>五指袜产品图生成器</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <h1>五指袜产品图生成器</h1>
+        <p>
+          上传袜子实拍图，一键生成白底电商产品图（默认导出
+          4096×4096）。<br />
+          浏览器版先导出高清图，真正 8K 可后续接入 AI 超分辨率。
+        </p>
+      </header>
+
+      <section class="panel controls">
+        <label for="uploadInput" class="btn secondary">上传袜子实拍图</label>
+        <input id="uploadInput" type="file" accept="image/*" />
+        <button id="generateBtn" class="btn primary">生成产品图</button>
+        <button id="downloadBtn" class="btn success" disabled>下载高清产品图</button>
+      </section>
+
+      <p id="statusText" class="status">请先上传一张袜子实拍图。</p>
+
+      <section class="preview-grid">
+        <article class="panel preview-card">
+          <h2>原图预览</h2>
+          <div class="canvas-wrap">
+            <canvas id="sourceCanvas" width="800" height="800"></canvas>
+            <p id="sourcePlaceholder" class="placeholder">尚未上传图片</p>
+          </div>
+        </article>
+
+        <article class="panel preview-card">
+          <h2>结果图预览</h2>
+          <div class="canvas-wrap">
+            <canvas id="resultCanvas" width="800" height="800"></canvas>
+            <p id="resultPlaceholder" class="placeholder">点击“生成产品图”后显示结果</p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
